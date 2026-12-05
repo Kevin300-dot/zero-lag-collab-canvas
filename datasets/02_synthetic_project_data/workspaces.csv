@@ -1,0 +1,4 @@
+﻿workspace_id,workspace_name,purpose,workspace_type,created_at_utc,data_origin
+WS_TRACE_001,Collaborative Product Planning,Trace-derived multi-user canvas activity,primary_demo,2026-12-01T09:00:00Z,synthetic_canvas_events_derived_from_real_edit_trace
+WS_CONFLICT_001,Conflict Resolution Lab,Controlled semantic conflict and non-conflict scenarios,feature_test_lab,2026-12-02T09:00:00Z,synthetic_controlled_scenarios
+WS_NETWORK_001,Network Disruption Lab,Replay measured network profiles and simulated fault injection,feature_test_lab,2026-12-02T10:00:00Z,real_network_inputs_plus_synthetic_test_controls

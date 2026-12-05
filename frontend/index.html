@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SyncSpace - multiplayer canvas that works offline</title>
+    <style>
+      * { box-sizing: border-box; }
+      :root {
+        --paper: #fdfbf5; --ink: #1b1b1f; --muted: #6b6b76;
+        --purple: #7c5cff; --yellow: #ffd84d; --green: #22c55e; --blue: #3b82f6; --pink: #ff4d6d; --red: #c0262d;
+      }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0; color: var(--ink); font-family: "Segoe UI", Arial, sans-serif;
+        background-color: var(--paper);
+        background-image: radial-gradient(#d9d4c5 1.2px, transparent 1.2px);
+        background-size: 26px 26px;
+      }
+
+      nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 6vw; }
+      .logo { font-weight: 800; font-size: 1.4rem; letter-spacing: -0.5px; }
+      .logo span { display: inline-block; width: 14px; height: 14px; margin-right: 8px; border-radius: 4px; background: var(--purple); transform: rotate(12deg); }
+      .nav-links { display: flex; align-items: center; gap: 22px; font-weight: 700; }
+      .nav-links a:not(.btn) { color: var(--ink); text-decoration: none; }
+      .nav-links a:not(.btn):hover { text-decoration: underline; }
+
+      .btn {
+        display: inline-block; padding: 12px 26px; border: 2px solid var(--ink); border-radius: 12px;
+        background: var(--ink); color: #fff; font: inherit; font-weight: 700; font-size: 1rem;
+        text-decoration: none; cursor: pointer; box-shadow: 4px 4px 0 var(--purple);
+        transition: transform 0.15s, box-shadow 0.15s;
+      }
+      .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--purple); }
+      .btn.light { background: #fff; color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+      .btn.light:hover { box-shadow: 6px 6px 0 var(--ink); }
+      .btn:focus-visible, input:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
+
+      /* ---------- hero ---------- */
+      .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 30px 6vw 60px; }
+      .tag { display: inline-block; padding: 6px 14px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; font-size: 0.85rem; font-weight: 700; }
+      h1 { margin: 18px 0; font-size: clamp(2.4rem, 5vw, 4.2rem); line-height: 1.05; letter-spacing: -2px; }
+      .hl { background: linear-gradient(transparent 60%, var(--yellow) 60%); }
+      .sub { max-width: 500px; margin-bottom: 22px; color: var(--muted); font-size: 1.15rem; line-height: 1.5; }
+      .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+      .badges span { padding: 4px 12px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; font-size: 0.8rem; font-weight: 700; }
+
+      .join { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 18px; }
+      .join input {
+        width: 200px; padding: 11px 14px; border: 2px solid var(--ink); border-radius: 12px;
+        background: #fff; font: inherit; font-weight: 600; box-shadow: 4px 4px 0 var(--ink);
+      }
+      .hint { margin: 10px 0 0; color: var(--muted); font-size: 0.9rem; }
+
+      /* ---------- live board (a fixed 560 x 440 stage that is scaled to fit) ---------- */
+      .board { border: 3px solid var(--ink); border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 10px 10px 0 var(--ink); }
+      .stage-wrap { width: 100%; height: 440px; position: relative; overflow: hidden; }
+      .stage {
+        position: absolute; left: 0; top: 0; width: 560px; height: 440px; transform-origin: 0 0;
+        background-color: #fff; background-image: radial-gradient(#e4e0d3 1.2px, transparent 1.2px); background-size: 22px 22px;
+      }
+      .el { position: absolute; display: flex; align-items: center; justify-content: center; border: 3px solid var(--ink); font-weight: 800; font-size: 15px; text-align: center; line-height: 1.2; }
+      .el.note { border-radius: 6px; box-shadow: 5px 5px 0 var(--ink); font-weight: 700; padding: 8px; }
+      .start { left: 24px; top: 40px; width: 112px; height: 64px; border-radius: 50%; background: #bff3cf; }
+      .login { left: 190px; top: 28px; width: 150px; height: 88px; background: var(--yellow); }
+      .home { left: 400px; top: 40px; width: 140px; height: 64px; border-radius: 10px; background: #cfe0ff; }
+      .dark { left: 190px; top: 245px; width: 150px; height: 80px; background: #ffc0cf; animation: merged 9s ease-in-out infinite; }
+      .done { left: 400px; top: 250px; width: 120px; height: 70px; border-radius: 50%; background: #e2d4ff; }
+      .star-shape { left: 40px; top: 196px; width: 96px; height: 96px; border: 0; background: var(--yellow); clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); filter: drop-shadow(3px 3px 0 var(--ink)); font-size: 13px; }
+      @keyframes merged { 0%, 50%, 75%, 100% { box-shadow: 5px 5px 0 var(--ink); } 58%, 68% { box-shadow: 5px 5px 0 var(--ink), 0 0 0 6px rgba(34, 197, 94, 0.75); } }
+
+      .wires { position: absolute; left: 0; top: 0; width: 560px; height: 440px; pointer-events: none; }
+      .wires .line { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+      .wires .pen { fill: none; stroke: var(--purple); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 420; stroke-dashoffset: 420; animation: draw 6s ease-in-out infinite; }
+      @keyframes draw { 0% { stroke-dashoffset: 420; } 55%, 100% { stroke-dashoffset: 0; } }
+
+      /* cursors only appear while a person is doing something, just like in the studio */
+      .cursor { position: absolute; left: 0; top: 0; font-size: 12px; font-weight: 800; color: #fff; opacity: 0; }
+      .cursor::before { content: ""; display: block; width: 0; height: 0; border-left: 8px solid transparent; border-right: 8px solid transparent; border-bottom: 16px solid currentColor; transform: rotate(-25deg); }
+      .cursor span { display: inline-block; margin: 2px 0 0 12px; padding: 3px 9px; border-radius: 999px; background: currentColor; }
+      .cursor span b { color: #fff; }
+      .c1 { color: var(--purple); animation: moveA 9s ease-in-out infinite; }
+      .c2 { color: var(--green); animation: moveB 9s ease-in-out infinite; }
+      .c3 { color: var(--blue); animation: moveC 9s ease-in-out infinite; }
+      @keyframes moveA { 0%, 8% { opacity: 0; transform: translate(150px, 360px); } 14% { opacity: 1; transform: translate(170px, 330px); } 40% { opacity: 1; transform: translate(230px, 300px); } 48%, 100% { opacity: 0; transform: translate(230px, 300px); } }
+      @keyframes moveB { 0%, 14% { opacity: 0; transform: translate(380px, 380px); } 20% { opacity: 1; transform: translate(350px, 345px); } 44% { opacity: 1; transform: translate(300px, 305px); } 52%, 100% { opacity: 0; transform: translate(300px, 305px); } }
+      @keyframes moveC { 0%, 60% { opacity: 0; transform: translate(430px, 120px); } 66% { opacity: 1; transform: translate(430px, 100px); } 80% { opacity: 1; transform: translate(470px, 95px); } 88%, 100% { opacity: 0; transform: translate(470px, 95px); } }
+
+      .mini-toast { position: absolute; left: 16px; right: 16px; bottom: 14px; padding: 8px 12px; border: 3px solid var(--ink); border-left-width: 10px; border-left-color: var(--green); border-radius: 12px; background: #fff; box-shadow: 4px 4px 0 var(--ink); font-size: 13px; line-height: 1.35; opacity: 0; animation: toast 9s ease-in-out infinite; }
+      @keyframes toast { 0%, 52% { opacity: 0; transform: translateY(14px); } 58%, 82% { opacity: 1; transform: none; } 90%, 100% { opacity: 0; transform: translateY(14px); } }
+      .float-emoji { position: absolute; right: 28px; bottom: 70px; font-size: 30px; opacity: 0; animation: floaty 9s ease-out infinite; }
+      @keyframes floaty { 0%, 70% { opacity: 0; transform: translateY(0); } 74% { opacity: 1; } 100% { opacity: 0; transform: translateY(-120px); } }
+
+      /* ---------- sections ---------- */
+      section { padding: 50px 6vw; }
+      h2 { margin: 0 0 8px; font-size: 2.2rem; letter-spacing: -1px; }
+      .lead { margin: 0 0 30px; color: var(--muted); font-size: 1.1rem; max-width: 680px; line-height: 1.5; }
+      .card { padding: 20px; border: 3px solid var(--ink); border-radius: 18px; background: #fff; box-shadow: 6px 6px 0 var(--ink); }
+      .card h3 { margin: 0 0 10px; font-size: 1.05rem; }
+
+      .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; counter-reset: step; }
+      .step { counter-increment: step; }
+      .step::before {
+        content: counter(step); display: grid; place-items: center; width: 34px; height: 34px; margin-bottom: 12px;
+        border: 2px solid var(--ink); border-radius: 50%; background: var(--yellow); font-weight: 800;
+      }
+      .step p { margin: 0; color: var(--muted); line-height: 1.5; }
+
+      /* ---------- merge demo ---------- */
+      .demo { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 22px; align-items: stretch; }
+      .status { display: inline-block; margin-bottom: 12px; padding: 3px 10px; border-radius: 999px; background: #ffe1e1; color: var(--red); font-size: 0.8rem; font-weight: 800; }
+      .status.on { background: #dcfce7; color: #15803d; }
+      .line-row { margin: 6px 0; padding: 8px 10px; border-radius: 8px; background: #f3f1ea; font-weight: 600; }
+      .line-row.asha { background: #e7e0ff; border-left: 5px solid var(--purple); }
+      .line-row.ravi { background: #d9f7e4; border-left: 5px solid var(--green); }
+      .waiting { color: var(--muted); font-style: italic; }
+      .demo-bottom { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+      #message { font-weight: 800; color: #15803d; }
+      .pop { animation: pop 0.5s ease; }
+      @keyframes pop { 0% { transform: scale(0.6); opacity: 0; } 70% { transform: scale(1.06); } 100% { transform: scale(1); opacity: 1; } }
+
+      /* ---------- latency ---------- */
+      .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+      .flow .card p { margin: 0; color: var(--muted); line-height: 1.5; }
+      .flow .num { display: inline-block; margin-bottom: 8px; padding: 2px 10px; border: 2px solid var(--ink); border-radius: 999px; background: var(--yellow); font-size: 0.8rem; font-weight: 800; }
+
+      /* ---------- features ---------- */
+      .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+      .feature .icon { display: inline-block; margin-bottom: 10px; font-size: 2rem; }
+      .feature p { margin: 0; color: var(--muted); line-height: 1.5; }
+      .new { display: inline-block; margin-left: 6px; padding: 2px 8px; border: 2px solid var(--ink); border-radius: 999px; background: var(--green); color: #fff; font-size: 0.7rem; font-weight: 800; vertical-align: middle; }
+
+      /* ---------- comparison ---------- */
+      .table-wrap { overflow-x: auto; }
+      table { width: 100%; border-collapse: separate; border-spacing: 0; border: 3px solid var(--ink); border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 6px 6px 0 var(--ink); }
+      th, td { padding: 12px 16px; border-bottom: 2px solid #e4e0d3; text-align: left; vertical-align: top; }
+      th { background: var(--yellow); font-weight: 800; }
+      tr:last-child td { border-bottom: 0; }
+      td:first-child { font-weight: 700; }
+
+      .stack { display: flex; flex-wrap: wrap; gap: 12px; }
+      .chip { padding: 8px 16px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; font-weight: 700; }
+
+      .cta { text-align: center; }
+      footer { padding: 30px 6vw 50px; color: var(--muted); text-align: center; }
+
+      @media (max-width: 960px) {
+        .hero, .demo, .features, .steps, .flow { grid-template-columns: 1fr; }
+        .nav-links a:not(.btn) { display: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cursor, .wires .pen, .pop, .dark, .mini-toast, .float-emoji { animation: none; }
+        .wires .pen { stroke-dashoffset: 0; }
+        .mini-toast { opacity: 1; }
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav>
+      <div class="logo"><span></span>SyncSpace</div>
+      <div class="nav-links">
+        <a href="#how">How it works</a>
+        <a href="#demo">Offline merge</a>
+        <a href="#speed">Zero-lag</a>
+        <a href="#features">Features</a>
+        <a class="btn light" href="/studio.html">Open Studio</a>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <div>
+        <div class="tag">Live multiplayer canvas</div>
+        <h1>Everyone edits.<br /><span class="hl">Nothing gets lost.</span></h1>
+        <p class="sub">
+          Design together from different laptops, in real time, even when the
+          Wi-Fi drops. When you reconnect, every change merges back in, the
+          app tells you when two people changed the same thing, and your Undo
+          only touches your own work.
+        </p>
+        <div class="badges">
+          <span>Works offline</span>
+          <span>Conflict-free merging</span>
+          <span>Per-user Undo</span>
+          <span>No sign-up</span>
+        </div>
+        <div class="buttons">
+          <button class="btn" id="create">Create a room</button>
+        </div>
+        <form class="join" id="join-form">
+          <input id="join-id" placeholder="Room ID or link" aria-label="Room ID or link" autocomplete="off" />
+          <button class="btn light" type="submit">Join room</button>
+        </form>
+        <p class="hint">Pick a nickname when you enter. Share the room link and anyone with it can edit.</p>
+      </div>
+
+      <div class="board" aria-hidden="true">
+        <div class="stage-wrap" id="stage-wrap">
+          <div class="stage" id="stage">
+            <!-- every line starts and ends exactly on the edge of a shape -->
+            <svg class="wires" viewBox="0 0 560 440">
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#1b1b1f" />
+                </marker>
+              </defs>
+              <path class="line" d="M 136 72 L 190 72" marker-end="url(#arrow)" />
+              <path class="line" d="M 340 72 L 400 72" marker-end="url(#arrow)" />
+              <path class="line" d="M 265 116 L 265 245" marker-end="url(#arrow)" />
+              <path class="line" d="M 340 285 L 400 285" marker-end="url(#arrow)" />
+              <path class="pen" d="M 40 380 C 70 350, 100 410, 130 380 S 190 350, 230 385 S 290 410, 330 375" />
+            </svg>
+
+            <div class="el start">Start</div>
+            <div class="el note login">Login screen<br />idea</div>
+            <div class="el home">Home</div>
+            <div class="el note dark">Dark mode<br />toggle</div>
+            <div class="el done">Done</div>
+            <div class="el star-shape">New</div>
+
+            <div class="cursor c1"><span>Asha</span></div>
+            <div class="cursor c2"><span>Ravi</span></div>
+            <div class="cursor c3"><span>Meena</span></div>
+
+            <div class="float-emoji">🎉</div>
+            <div class="mini-toast"><b>Asha</b> and <b>Ravi</b> both edited <b>Dark mode toggle</b>. Both edits merged, nothing lost.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="how">
+      <h2>How it works</h2>
+      <p class="lead">Three steps from an empty canvas to a shared board.</p>
+      <div class="steps">
+        <div class="card step">
+          <h3>Create a room</h3>
+          <p>One click makes a workspace with its own room ID and a link you can copy.</p>
+        </div>
+        <div class="card step">
+          <h3>Invite teammates</h3>
+          <p>Send the link. Everyone types a nickname, picks a colour, and shows up in the top bar.</p>
+        </div>
+        <div class="card step">
+          <h3>Keep working, online or not</h3>
+          <p>Edits save on your device and sync on their own when the connection returns.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo">
+      <h2>Try it: the offline merge</h2>
+      <p class="lead">
+        Asha and Ravi both lose internet and edit the same note. Press
+        Reconnect to see both edits survive. In the real studio you can do this
+        yourself with the Go offline button.
+      </p>
+
+      <div class="demo">
+        <div class="card">
+          <h3>Asha</h3>
+          <div class="status">Offline</div>
+          <div class="line-row">Sprint goals</div>
+          <div class="line-row asha">+ Design login screen</div>
+        </div>
+        <div class="card">
+          <h3>Ravi</h3>
+          <div class="status">Offline</div>
+          <div class="line-row">Sprint goals</div>
+          <div class="line-row ravi">+ Add dark mode</div>
+        </div>
+        <div class="card" id="result">
+          <h3>Shared board</h3>
+          <div class="status" id="resultStatus">Waiting</div>
+          <div id="resultBody"><div class="waiting">Press Reconnect to merge...</div></div>
+        </div>
+      </div>
+
+      <div class="demo-bottom">
+        <button class="btn" id="reconnect">Reconnect both</button>
+        <button class="btn light" id="again" hidden>Try again</button>
+        <div id="message" role="status"></div>
+      </div>
+    </section>
+
+    <section id="speed">
+      <h2>How the canvas stays zero-lag</h2>
+      <p class="lead">
+        Network delay cannot be removed, because data needs time to travel
+        between laptops. SyncSpace hides it, and measures it honestly.
+      </p>
+      <div class="flow">
+        <div class="card">
+          <span class="num">1</span>
+          <h3>Draw on your screen first</h3>
+          <p>Every move shows instantly on your own screen. You never wait for the network.</p>
+        </div>
+        <div class="card">
+          <span class="num">2</span>
+          <h3>Send in the background</h3>
+          <p>Cursor and presence updates are adaptively coalesced. Shared Yjs document updates remain immediate.</p>
+        </div>
+        <div class="card">
+          <span class="num">3</span>
+          <h3>Merge with a CRDT</h3>
+          <p>Yjs combines everyone's edits so all screens end up the same, with no locks and no lost work.</p>
+        </div>
+        <div class="card">
+          <span class="num">4</span>
+          <h3>Measure it live</h3>
+          <p>The top bar shows FPS and the real round-trip latency between laptops, so you can check it yourself.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2>What makes it different</h2>
+      <p class="lead">Everything below works in the studio today.</p>
+
+      <div class="features">
+        <div class="card feature">
+          <div class="icon">⚡</div>
+          <h3>Zero-lag canvas</h3>
+          <p>Drawn with PixiJS, so hundreds of notes, shapes and strokes still move smoothly. Your own drag shows instantly.</p>
+        </div>
+        <div class="card feature">
+          <div class="icon">🔀</div>
+          <h3>Conflict-free merging</h3>
+          <p>Built on Yjs CRDTs. Two people can edit the same sticky note offline and both sets of words are kept.</p>
+        </div>
+        <div class="card feature">
+          <div class="icon">💬</div>
+          <h3>Merge popups <span class="new">New</span></h3>
+          <p>When two people changed the same thing without seeing each other, a popup says who did what and how it was settled.</p>
+        </div>
+        <div class="card feature">
+          <div class="icon">📴</div>
+          <h3>Real offline editing</h3>
+          <p>A Go offline button cuts the real connection. The badge shows Offline, Reconnecting, Syncing or Online.</p>
+        </div>
+        <div class="card feature">
+          <div class="icon">✨</div>
+          <h3>Offline merge glow <span class="new">New</span></h3>
+          <p>When you reconnect, items teammates changed while you were away glow green, so you can see what merged.</p>
+        </div>
+        <div class="card feature">
+          <div class="icon">👥</div>
+          <h3>Live presence</h3>
+          <p>See who is in the room and which object they selected. A cursor shows only while someone is dragging, drawing or erasing, so the screen stays calm.</p>
+        </div>
+        <div class="card feature">
+          <div class="icon">👀</div>
+          <h3>Follow mode <span class="new">New</span></h3>
+          <p>Click a teammate's avatar and your view follows theirs, so a presenter can walk everyone around the board.</p>
+        </div>
+        <div class="card feature">
+          <div class="icon">↩️</div>
+          <h3>Per-user Undo and Redo</h3>
+          <p>Undo reverses only your own last change, never a teammate's work. A popup tells you what was undone.</p>
+        </div>
+        <div class="card feature">
+          <div class="icon">🧽</div>
+          <h3>Partial eraser <span class="new">New</span></h3>
+          <p>Rub out just the part of a drawing you touch. The rest of the line stays.</p>
+        </div>
+        <div class="card feature">
+          <div class="icon">🧩</div>
+          <h3>Notes, shapes, connectors, pen</h3>
+          <p>Sticky notes, text, boxes, circles, diamonds, triangles, stars, arrows that follow shapes, and a pen in many colours.</p>
+        </div>
+        <div class="card feature">
+          <div class="icon">🎨</div>
+          <h3>Canva-style tools <span class="new">New</span></h3>
+          <p>Duplicate with Ctrl + D, bigger or smaller text, a shared board colour, zoom, and a Reset view that fits everything on screen.</p>
+        </div>
+        <div class="card feature">
+          <div class="icon">🎉</div>
+          <h3>Emoji reactions <span class="new">New</span></h3>
+          <p>Send 👍 ❤️ 😂 🎉 🔥 and watch them float up on everyone's screen with your name.</p>
+        </div>
+        <div class="card feature">
+          <div class="icon">💾</div>
+          <h3>Automatic saving</h3>
+          <p>Saved in your browser and on the server, so a refresh or a closed tab loses nothing.</p>
+        </div>
+        <div class="card feature">
+          <div class="icon">🔗</div>
+          <h3>Room links and nicknames</h3>
+          <p>Create a room, copy the link, and teammates join with any nickname and colour they choose.</p>
+        </div>
+        <div class="card feature">
+          <div class="icon">🖼️</div>
+          <h3>Save as PNG <span class="new">New</span></h3>
+          <p>Export the whole board as a picture with one click.</p>
+        </div>
+        <div class="card feature">
+          <div class="icon">📊</div>
+          <h3>Live FPS and latency</h3>
+          <p>A small panel in the top bar proves the speed claim while you work.</p>
+        </div>
+        <div class="card feature">
+          <div class="icon">🧹</div>
+          <h3>Reset board</h3>
+          <p>Clear everything for the whole room. Undo can bring it back.</p>
+        </div>
+        <div class="card feature">
+          <div class="icon">⚙️</div>
+          <h3>Adaptive Sync Scheduler</h3>
+          <p>Coalesces high-frequency cursor and presence updates while keeping shared document edits immediate.</p>
+        </div>
+        <div class="card feature">
+          <div class="icon">📶</div>
+          <h3>Network-Aware Performance Optimiser</h3>
+          <p>Uses measured browser FPS and network round-trip times to recommend lighter background activity when conditions degrade.</p>
+        </div>
+        <div class="card feature">
+          <div class="icon">🔄</div>
+          <h3>Intelligent Sync Recovery</h3>
+          <p>Records reconnect recovery and checks Yjs state-vector convergence after the normal sync exchange.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>SyncSpace vs a normal whiteboard</h2>
+      <p class="lead">Where the difference shows up.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Situation</th><th>Typical online whiteboard</th><th>SyncSpace</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Wi-Fi drops</td><td>Editing stops or shows an error</td><td>You keep working and everything merges when you reconnect</td></tr>
+            <tr><td>Two people edit the same note</td><td>One version overwrites the other</td><td>Text edits are merged, and a popup explains what happened</td></tr>
+            <tr><td>You press Undo</td><td>Can undo a teammate's change</td><td>Only your own changes are undone</td></tr>
+            <tr><td>Someone moves their mouse</td><td>Cursors flicker all over the screen</td><td>Cursors appear only while someone is acting on an object</td></tr>
+            <tr><td>Checking speed</td><td>You have to trust it</td><td>Live FPS and latency numbers in the top bar</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Built with</h2>
+      <p class="lead">A small, honest stack.</p>
+      <div class="stack">
+        <span class="chip">PixiJS canvas</span>
+        <span class="chip">Yjs CRDT</span>
+        <span class="chip">WebSockets</span>
+        <span class="chip">IndexedDB saving</span>
+        <span class="chip">Node server</span>
+        <span class="chip">Vite</span>
+      </div>
+    </section>
+
+    <section class="cta">
+      <h2>Ready to try it?</h2>
+      <p class="lead" style="margin-left:auto;margin-right:auto">Open a room, send the link to a friend, and break the Wi-Fi on purpose.</p>
+      <a class="btn" href="/studio.html">Open Studio</a>
+    </section>
+
+    <footer>SyncSpace - a zero-lag multiplayer creative studio.</footer>
+
+    <script>
+      // ---------- Fit the live board to its box ----------
+      const wrap = document.getElementById("stage-wrap");
+      const stage = document.getElementById("stage");
+      function fitStage() {
+        const s = wrap.clientWidth / 560;
+        stage.style.transform = "scale(" + s + ")";
+        wrap.style.height = Math.round(440 * s) + "px";
+      }
+      new ResizeObserver(fitStage).observe(wrap);
+      fitStage();
+
+      // ---------- Create / join a room ----------
+      function cleanId(text) {
+        return text.trim().replace(/[^\w-]/g, "").slice(0, 40);
+      }
+      document.getElementById("create").addEventListener("click", function () {
+        const id = Math.random().toString(36).slice(2, 8);
+        location.href = "/studio.html?room=" + id;
+      });
+      document.getElementById("join-form").addEventListener("submit", function (event) {
+        event.preventDefault();
+        const input = document.getElementById("join-id");
+        const value = input.value.trim();
+        const match = value.match(/[?&]room=([\w-]+)/); // accept a full pasted link too
+        const id = cleanId(match ? match[1] : value);
+        if (!id) {
+          input.focus();
+          return;
+        }
+        location.href = "/studio.html?room=" + id;
+      });
+
+      // ---------- Merge demo (an illustration, not the real engine) ----------
+      const reconnect = document.getElementById("reconnect");
+      const again = document.getElementById("again");
+      const body = document.getElementById("resultBody");
+      const resultStatus = document.getElementById("resultStatus");
+      const message = document.getElementById("message");
+      const offlineBadges = document.querySelectorAll(".demo .card:not(#result) .status");
+
+      reconnect.addEventListener("click", function () {
+        offlineBadges.forEach(function (b) {
+          b.textContent = "Online";
+          b.classList.add("on");
+        });
+        resultStatus.textContent = "Merged";
+        resultStatus.classList.add("on");
+        body.innerHTML =
+          '<div class="line-row">Sprint goals</div>' +
+          '<div class="line-row asha pop">+ Design login screen</div>' +
+          '<div class="line-row ravi pop">+ Add dark mode</div>';
+        message.textContent = "Both edits kept. Nothing was overwritten.";
+        reconnect.hidden = true;
+        again.hidden = false;
+      });
+
+      again.addEventListener("click", function () {
+        offlineBadges.forEach(function (b) {
+          b.textContent = "Offline";
+          b.classList.remove("on");
+        });
+        resultStatus.textContent = "Waiting";
+        resultStatus.classList.remove("on");
+        body.innerHTML = '<div class="waiting">Press Reconnect to merge...</div>';
+        message.textContent = "";
+        reconnect.hidden = false;
+        again.hidden = true;
+      });
+    </script>
+  </body>
+</html>

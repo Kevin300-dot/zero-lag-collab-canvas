@@ -1,0 +1,21 @@
+﻿check,status,detail
+Canvas event IDs unique,PASS,23136
+Causal parent refs valid,PASS,26763 refs; missing 0
+Causal parents precede child,PASS,All parent indices earlier
+Offline queue refers only to offline events,PASS,2882 queued rows
+Offline events represented for both intermittently disconnected actors,PASS,"{'USR_TRACE_B': 1022, 'USR_TRACE_C': 1860}"
+Sync event coverage,PASS,23136
+Replica log coverage,PASS,23136
+Conflict cases have paired events,PASS,100 cases; 200 events
+Conflict expected labels balanced,PASS,positive 60; negative 40
+Undo/redo target ownership,PASS,212
+History anchors valid,PASS,23136
+Restore refs valid,PASS,23
+Network scenario LocalNet references valid,PASS,494 unique refs
+Network scenario bandwidth references valid,PASS,240 unique refs
+Bandwidth observations positive,PASS,43021
+Performance FPS estimates consistent,PASS,200 fixtures
+Board snapshot hashes valid,PASS,47 snapshots
+Board snapshot object counts,PASS,47 snapshots
+Final version agrees with object table IDs,PASS,snapshot 2282; object table 2282; missing 0
+Final snapshot selected fields match object table,PASS,0 field mismatches

@@ -1,0 +1,14 @@
+﻿child_key,parent_key,relationship
+canvas_events.workspace_id,workspaces.workspace_id,many-to-one
+canvas_events.user_id,users.user_id,many-to-one
+canvas_events.object_id,canvas_objects_final_state.object_id,many-to-one; object may be deleted
+sync_events.canvas_event_id,canvas_events.event_id,one-to-one for trace events
+replica_update_log.canvas_event_id,canvas_events.event_id,one-to-one for trace events
+offline_queue_events.canvas_event_id,canvas_events.event_id,one-to-zero-or-one
+presence_events.user_id,users.user_id,many-to-one
+conflict_scenario_events.conflict_case_id,conflict_scenarios.conflict_case_id,many-to-one
+board_history_events.canvas_event_id,canvas_events.event_id,one-to-one for trace events
+board_versions.workspace_id,workspaces.workspace_id,many-to-one
+restore_scenarios.source_version_id,board_versions.version_id,many-to-one
+network_scenario_samples.network_scenario_id,network_scenario_catalog.network_scenario_id,many-to-one
+network_scenario_samples.source_record_id,real source tables,source lookup when non-empty

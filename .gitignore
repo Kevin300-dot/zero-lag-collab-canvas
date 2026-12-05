@@ -1,0 +1,18 @@
+# Node dependencies and build outputs
+**/node_modules/
+**/dist/
+backend/public/
+
+# Local database and environment configuration
+backend/data/
+backend/.env
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
+# Logs and OS/editor files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

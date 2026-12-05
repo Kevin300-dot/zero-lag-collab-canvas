@@ -1,0 +1,319 @@
+﻿table,column,description,origin_or_notes
+01_real_source_data/bandwidth_trace_profile_summary.csv,trace_family,Trace family.,Derived statistical summary calculated from real source observations.
+01_real_source_data/bandwidth_trace_profile_summary.csv,sample_count,Sample count.,Derived statistical summary calculated from real source observations.
+01_real_source_data/bandwidth_trace_profile_summary.csv,trace_count,Trace count.,Derived statistical summary calculated from real source observations.
+01_real_source_data/bandwidth_trace_profile_summary.csv,min_mbps,Min mbps.,Derived statistical summary calculated from real source observations.
+01_real_source_data/bandwidth_trace_profile_summary.csv,p10_mbps,P10 mbps.,Derived statistical summary calculated from real source observations.
+01_real_source_data/bandwidth_trace_profile_summary.csv,median_mbps,Median mbps.,Derived statistical summary calculated from real source observations.
+01_real_source_data/bandwidth_trace_profile_summary.csv,p90_mbps,P90 mbps.,Derived statistical summary calculated from real source observations.
+01_real_source_data/bandwidth_trace_profile_summary.csv,max_mbps,Max mbps.,Derived statistical summary calculated from real source observations.
+01_real_source_data/bandwidth_trace_profile_summary.csv,summary_origin,Summary origin.,Derived statistical summary calculated from real source observations.
+01_real_source_data/bandwidth_trace_samples_real.csv,source_bandwidth_sample_id,Unique extracted bandwidth sample ID.,Real throughput sample or source trace metadata from supplied bandwidth archive.
+01_real_source_data/bandwidth_trace_samples_real.csv,trace_id,Trace id.,Real throughput sample or source trace metadata from supplied bandwidth archive.
+01_real_source_data/bandwidth_trace_samples_real.csv,trace_family,Trace family.,Real throughput sample or source trace metadata from supplied bandwidth archive.
+01_real_source_data/bandwidth_trace_samples_real.csv,sample_index,Sample index.,Real throughput sample or source trace metadata from supplied bandwidth archive.
+01_real_source_data/bandwidth_trace_samples_real.csv,trace_time_seconds,Trace time seconds.,Real throughput sample or source trace metadata from supplied bandwidth archive.
+01_real_source_data/bandwidth_trace_samples_real.csv,throughput_mbps,Throughput in megabits per second.,Real throughput sample or source trace metadata from supplied bandwidth archive.
+01_real_source_data/bandwidth_trace_samples_real.csv,source_file,Source file.,Real throughput sample or source trace metadata from supplied bandwidth archive.
+01_real_source_data/bandwidth_trace_samples_real.csv,measurement_origin,Real measurement marker.,Real throughput sample or source trace metadata from supplied bandwidth archive.
+01_real_source_data/editing_trace_transactions_real.csv,source_trace_id,Original editing-trace name used as a pattern source.,Real transaction metadata extracted from supplied concurrent text-editing traces.
+01_real_source_data/editing_trace_transactions_real.csv,source_txn_index,Transaction index in the original source trace.,Real transaction metadata extracted from supplied concurrent text-editing traces.
+01_real_source_data/editing_trace_transactions_real.csv,source_kind,Source kind.,Real transaction metadata extracted from supplied concurrent text-editing traces.
+01_real_source_data/editing_trace_transactions_real.csv,source_num_agents,Source num agents.,Real transaction metadata extracted from supplied concurrent text-editing traces.
+01_real_source_data/editing_trace_transactions_real.csv,source_agent_id,Agent ID from the original source trace.,Real transaction metadata extracted from supplied concurrent text-editing traces.
+01_real_source_data/editing_trace_transactions_real.csv,source_timestamp,Source timestamp.,Real transaction metadata extracted from supplied concurrent text-editing traces.
+01_real_source_data/editing_trace_transactions_real.csv,timestamp_quality,Timestamp quality.,Real transaction metadata extracted from supplied concurrent text-editing traces.
+01_real_source_data/editing_trace_transactions_real.csv,parent_txn_indices,Parent txn indices.,Real transaction metadata extracted from supplied concurrent text-editing traces.
+01_real_source_data/editing_trace_transactions_real.csv,parent_count,Parent count.,Real transaction metadata extracted from supplied concurrent text-editing traces.
+01_real_source_data/editing_trace_transactions_real.csv,num_children,Num children.,Real transaction metadata extracted from supplied concurrent text-editing traces.
+01_real_source_data/editing_trace_transactions_real.csv,patch_count,Patch count.,Real transaction metadata extracted from supplied concurrent text-editing traces.
+01_real_source_data/editing_trace_transactions_real.csv,inserted_char_count,Inserted char count.,Real transaction metadata extracted from supplied concurrent text-editing traces.
+01_real_source_data/editing_trace_transactions_real.csv,deleted_char_count,Deleted char count.,Real transaction metadata extracted from supplied concurrent text-editing traces.
+01_real_source_data/editing_trace_transactions_real.csv,source_file,Source file.,Real transaction metadata extracted from supplied concurrent text-editing traces.
+01_real_source_data/editing_trace_transactions_real.csv,data_origin,Provenance label for the row.,Real transaction metadata extracted from supplied concurrent text-editing traces.
+01_real_source_data/localnet_network_measurements_real.csv,source_measurement_id,Unique source LocalNet measurement ID.,Real LocalNet-Dynamics observation or original source label; see SOURCE_LOCALNET_DATASET_CARD.md.
+01_real_source_data/localnet_network_measurements_real.csv,sample_index,Sample index.,Real LocalNet-Dynamics observation or original source label; see SOURCE_LOCALNET_DATASET_CARD.md.
+01_real_source_data/localnet_network_measurements_real.csv,timestamp_utc,Timestamp utc.,Real LocalNet-Dynamics observation or original source label; see SOURCE_LOCALNET_DATASET_CARD.md.
+01_real_source_data/localnet_network_measurements_real.csv,timestamp_local,Timestamp local.,Real LocalNet-Dynamics observation or original source label; see SOURCE_LOCALNET_DATASET_CARD.md.
+01_real_source_data/localnet_network_measurements_real.csv,elapsed_s,Elapsed s.,Real LocalNet-Dynamics observation or original source label; see SOURCE_LOCALNET_DATASET_CARD.md.
+01_real_source_data/localnet_network_measurements_real.csv,interval_s,Interval s.,Real LocalNet-Dynamics observation or original source label; see SOURCE_LOCALNET_DATASET_CARD.md.
+01_real_source_data/localnet_network_measurements_real.csv,sample_duration_s,Sample duration s.,Real LocalNet-Dynamics observation or original source label; see SOURCE_LOCALNET_DATASET_CARD.md.
+01_real_source_data/localnet_network_measurements_real.csv,gap_before_s,Gap before s.,Real LocalNet-Dynamics observation or original source label; see SOURCE_LOCALNET_DATASET_CARD.md.
+01_real_source_data/localnet_network_measurements_real.csv,rtt_min_ms,Rtt min ms.,Real LocalNet-Dynamics observation or original source label; see SOURCE_LOCALNET_DATASET_CARD.md.
+01_real_source_data/localnet_network_measurements_real.csv,rtt_avg_ms,Average round-trip time in milliseconds.,Real LocalNet-Dynamics observation or original source label; see SOURCE_LOCALNET_DATASET_CARD.md.
+01_real_source_data/localnet_network_measurements_real.csv,rtt_median_ms,Rtt median ms.,Real LocalNet-Dynamics observation or original source label; see SOURCE_LOCALNET_DATASET_CARD.md.
+01_real_source_data/localnet_network_measurements_real.csv,rtt_max_ms,Rtt max ms.,Real LocalNet-Dynamics observation or original source label; see SOURCE_LOCALNET_DATASET_CARD.md.
+01_real_source_data/localnet_network_measurements_real.csv,rtt_stddev_ms,Rtt stddev ms.,Real LocalNet-Dynamics observation or original source label; see SOURCE_LOCALNET_DATASET_CARD.md.
+01_real_source_data/localnet_network_measurements_real.csv,jitter_ms,Measured packet delay variation in milliseconds.,Real LocalNet-Dynamics observation or original source label; see SOURCE_LOCALNET_DATASET_CARD.md.
+01_real_source_data/localnet_network_measurements_real.csv,packets_sent,Packets sent.,Real LocalNet-Dynamics observation or original source label; see SOURCE_LOCALNET_DATASET_CARD.md.
+01_real_source_data/localnet_network_measurements_real.csv,packets_received,Packets received.,Real LocalNet-Dynamics observation or original source label; see SOURCE_LOCALNET_DATASET_CARD.md.
+01_real_source_data/localnet_network_measurements_real.csv,packet_loss_pct,Percentage of packet probes lost.,Real LocalNet-Dynamics observation or original source label; see SOURCE_LOCALNET_DATASET_CARD.md.
+01_real_source_data/localnet_network_measurements_real.csv,gateway_rtt_avg_ms,Gateway rtt avg ms.,Real LocalNet-Dynamics observation or original source label; see SOURCE_LOCALNET_DATASET_CARD.md.
+01_real_source_data/localnet_network_measurements_real.csv,gateway_jitter_ms,Gateway jitter ms.,Real LocalNet-Dynamics observation or original source label; see SOURCE_LOCALNET_DATASET_CARD.md.
+01_real_source_data/localnet_network_measurements_real.csv,gateway_packet_loss_pct,Gateway packet loss pct.,Real LocalNet-Dynamics observation or original source label; see SOURCE_LOCALNET_DATASET_CARD.md.
+01_real_source_data/localnet_network_measurements_real.csv,tcp_connect_median_ms,Median TCP handshake time in milliseconds.,Real LocalNet-Dynamics observation or original source label; see SOURCE_LOCALNET_DATASET_CARD.md.
+01_real_source_data/localnet_network_measurements_real.csv,dns_resolve_ms,Dns resolve ms.,Real LocalNet-Dynamics observation or original source label; see SOURCE_LOCALNET_DATASET_CARD.md.
+01_real_source_data/localnet_network_measurements_real.csv,dns_recursive_ms,Dns recursive ms.,Real LocalNet-Dynamics observation or original source label; see SOURCE_LOCALNET_DATASET_CARD.md.
+01_real_source_data/localnet_network_measurements_real.csv,http_ms,Http ms.,Real LocalNet-Dynamics observation or original source label; see SOURCE_LOCALNET_DATASET_CARD.md.
+01_real_source_data/localnet_network_measurements_real.csv,http_status,Http status.,Real LocalNet-Dynamics observation or original source label; see SOURCE_LOCALNET_DATASET_CARD.md.
+01_real_source_data/localnet_network_measurements_real.csv,download_mbps,Measured download throughput in megabits per second.,Real LocalNet-Dynamics observation or original source label; see SOURCE_LOCALNET_DATASET_CARD.md.
+01_real_source_data/localnet_network_measurements_real.csv,upload_mbps,Measured upload throughput in megabits per second.,Real LocalNet-Dynamics observation or original source label; see SOURCE_LOCALNET_DATASET_CARD.md.
+01_real_source_data/localnet_network_measurements_real.csv,speedtest_ping_ms,Speedtest ping ms.,Real LocalNet-Dynamics observation or original source label; see SOURCE_LOCALNET_DATASET_CARD.md.
+01_real_source_data/localnet_network_measurements_real.csv,label_outage,Source label: all target ICMP replies lost for this sample.,Real LocalNet-Dynamics observation or original source label; see SOURCE_LOCALNET_DATASET_CARD.md.
+01_real_source_data/localnet_network_measurements_real.csv,label_packet_loss,Source label: non-zero but incomplete packet loss.,Real LocalNet-Dynamics observation or original source label; see SOURCE_LOCALNET_DATASET_CARD.md.
+01_real_source_data/localnet_network_measurements_real.csv,label_high_latency,Source robust-threshold label for high RTT.,Real LocalNet-Dynamics observation or original source label; see SOURCE_LOCALNET_DATASET_CARD.md.
+01_real_source_data/localnet_network_measurements_real.csv,label_high_jitter,Source robust-threshold label for high jitter.,Real LocalNet-Dynamics observation or original source label; see SOURCE_LOCALNET_DATASET_CARD.md.
+01_real_source_data/localnet_network_measurements_real.csv,label_gateway_degraded,Source label for gateway RTT or packet loss degradation.,Real LocalNet-Dynamics observation or original source label; see SOURCE_LOCALNET_DATASET_CARD.md.
+01_real_source_data/localnet_network_measurements_real.csv,label_anomaly,Source label: any defined network anomaly label is active.,Real LocalNet-Dynamics observation or original source label; see SOURCE_LOCALNET_DATASET_CARD.md.
+01_real_source_data/localnet_network_measurements_real.csv,source_dataset,Source dataset.,Real LocalNet-Dynamics observation or original source label; see SOURCE_LOCALNET_DATASET_CARD.md.
+01_real_source_data/localnet_network_measurements_real.csv,measurement_origin,Real measurement marker.,Real LocalNet-Dynamics observation or original source label; see SOURCE_LOCALNET_DATASET_CARD.md.
+01_real_source_data/localnet_network_measurements_real.csv,derived_network_condition,Derived network condition.,Real LocalNet-Dynamics observation or original source label; see SOURCE_LOCALNET_DATASET_CARD.md.
+01_real_source_data/localnet_profile_summary.csv,profile,Profile.,Derived statistical summary calculated from real source observations.
+01_real_source_data/localnet_profile_summary.csv,row_count,Row count.,Derived statistical summary calculated from real source observations.
+01_real_source_data/localnet_profile_summary.csv,median_rtt_avg_ms,Median rtt avg ms.,Derived statistical summary calculated from real source observations.
+01_real_source_data/localnet_profile_summary.csv,p95_rtt_avg_ms,P95 rtt avg ms.,Derived statistical summary calculated from real source observations.
+01_real_source_data/localnet_profile_summary.csv,median_jitter_ms,Median jitter ms.,Derived statistical summary calculated from real source observations.
+01_real_source_data/localnet_profile_summary.csv,mean_packet_loss_pct,Mean packet loss pct.,Derived statistical summary calculated from real source observations.
+01_real_source_data/localnet_profile_summary.csv,profile_origin,Profile origin.,Derived statistical summary calculated from real source observations.
+02_synthetic_project_data/board_history_events.csv,history_event_id,History event id.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/board_history_events.csv,workspace_id,Workspace identifier.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/board_history_events.csv,canvas_event_id,Canvas event id.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/board_history_events.csv,sequence_no,Monotonic event order in the session.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/board_history_events.csv,event_timestamp_utc,Timestamp in UTC.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/board_history_events.csv,user_id,User responsible for the event.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/board_history_events.csv,user_color_hex,User color hex.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/board_history_events.csv,display_action,Display action.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/board_history_events.csv,object_id,Canvas object identifier.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/board_history_events.csv,snapshot_anchor_version,Snapshot anchor version.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/board_history_events.csv,history_origin,History origin.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/board_versions.csv,version_id,Version id.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/board_versions.csv,workspace_id,Workspace identifier.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/board_versions.csv,sequence_no,Monotonic event order in the session.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/board_versions.csv,created_at_utc,Created at utc.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/board_versions.csv,created_by_user_id,Created by user id.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/board_versions.csv,active_object_count,Active object count.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/board_versions.csv,total_object_count,Total object count.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/board_versions.csv,snapshot_sha256,SHA-256 checksum of the snapshot JSON.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/board_versions.csv,snapshot_json,Serialized synthetic board snapshot for preview/reconstruction.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/board_versions.csv,snapshot_origin,Snapshot origin.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/canvas_events.csv,event_id,Unique event identifier.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/canvas_events.csv,workspace_id,Workspace identifier.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/canvas_events.csv,session_id,Collaboration session identifier.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/canvas_events.csv,sequence_no,Monotonic event order in the session.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/canvas_events.csv,event_timestamp_utc,Timestamp in UTC.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/canvas_events.csv,user_id,User responsible for the event.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/canvas_events.csv,object_id,Canvas object identifier.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/canvas_events.csv,object_type,Canvas object type.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/canvas_events.csv,operation,Operation performed on the canvas.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/canvas_events.csv,property_changed,Property changed by the operation.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/canvas_events.csv,previous_value,Value before the operation.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/canvas_events.csv,new_value,Value after the operation.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/canvas_events.csv,connection_state_at_event,Connection state when the event occurred.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/canvas_events.csv,is_offline,1 when generated while the user is in a synthetic offline window.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/canvas_events.csv,queued_for_sync,1 when the event should wait for reconnection.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/canvas_events.csv,causal_parent_event_ids,Parent event identifiers; mapped from source trace causal parents.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/canvas_events.csv,source_trace_id,Original editing-trace name used as a pattern source.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/canvas_events.csv,source_txn_index,Transaction index in the original source trace.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/canvas_events.csv,source_agent_id,Agent ID from the original source trace.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/canvas_events.csv,created_object_payload_json,"Synthetic object payload for newly created, duplicated or connected objects.",Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/canvas_events.csv,active_object_count_at_event,Active objects after this event.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/canvas_events.csv,total_object_count_at_event,Total objects created up to this event.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/canvas_events.csv,source_parent_count,Number of parent transactions in the original trace.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/canvas_events.csv,source_num_children,Number of child transactions in the original trace.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/canvas_events.csv,operation_origin,Operation origin.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/canvas_events.csv,timing_and_actor_origin,Timing and actor origin.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/canvas_events.csv,record_origin,"Provenance label distinguishing real, derived and synthetic records.",Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/canvas_objects_final_state.csv,object_id,Canvas object identifier.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/canvas_objects_final_state.csv,workspace_id,Workspace identifier.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/canvas_objects_final_state.csv,object_type,Canvas object type.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/canvas_objects_final_state.csv,x,X.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/canvas_objects_final_state.csv,y,Y.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/canvas_objects_final_state.csv,width,Width.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/canvas_objects_final_state.csv,height,Height.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/canvas_objects_final_state.csv,text,Text.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/canvas_objects_final_state.csv,color_hex,Color hex.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/canvas_objects_final_state.csv,z_index,Z index.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/canvas_objects_final_state.csv,is_deleted,Is deleted.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/canvas_objects_final_state.csv,created_by_user_id,Created by user id.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/canvas_objects_final_state.csv,last_edited_by_user_id,Last edited by user id.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/canvas_objects_final_state.csv,created_at_utc,Created at utc.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/canvas_objects_final_state.csv,updated_at_utc,Updated at utc.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/canvas_objects_final_state.csv,source_origin,Source origin.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/conflict_scenario_events.csv,workspace_id,Workspace identifier.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/conflict_scenario_events.csv,session_id,Collaboration session identifier.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/conflict_scenario_events.csv,object_id,Canvas object identifier.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/conflict_scenario_events.csv,object_type,Canvas object type.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/conflict_scenario_events.csv,old_value,Old value.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/conflict_scenario_events.csv,data_origin,Provenance label for the row.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/conflict_scenario_events.csv,event_id,Unique event identifier.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/conflict_scenario_events.csv,user_id,User responsible for the event.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/conflict_scenario_events.csv,event_timestamp_utc,Timestamp in UTC.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/conflict_scenario_events.csv,operation,Operation performed on the canvas.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/conflict_scenario_events.csv,property_changed,Property changed by the operation.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/conflict_scenario_events.csv,new_value,Value after the operation.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/conflict_scenario_events.csv,connection_state_at_event,Connection state when the event occurred.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/conflict_scenario_events.csv,is_offline,1 when generated while the user is in a synthetic offline window.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/conflict_scenario_events.csv,conflict_case_id,Conflict case id.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/conflict_scenario_events.csv,actor_side,Actor side.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/conflict_scenarios.csv,conflict_case_id,Conflict case id.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/conflict_scenarios.csv,workspace_id,Workspace identifier.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/conflict_scenarios.csv,object_id,Canvas object identifier.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/conflict_scenarios.csv,scenario_type,Scenario type.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/conflict_scenarios.csv,user_a_id,User a id.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/conflict_scenarios.csv,user_b_id,User b id.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/conflict_scenarios.csv,property_a,Property a.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/conflict_scenarios.csv,property_b,Property b.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/conflict_scenarios.csv,edit_mode,Edit mode.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/conflict_scenarios.csv,expected_conflict,"Expected semantic conflict label (1=review, 0=no conflict).",Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/conflict_scenarios.csv,expected_detector_result,Expected output of the semantic conflict detector.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/conflict_scenarios.csv,expected_resolution,Expected resolution strategy for this case.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/conflict_scenarios.csv,expected_explanation,Expected explanation.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/conflict_scenarios.csv,scenario_origin,Scenario origin.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/connection_state_events.csv,connection_event_id,Connection event id.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/connection_state_events.csv,workspace_id,Workspace identifier.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/connection_state_events.csv,session_id,Collaboration session identifier.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/connection_state_events.csv,user_id,User responsible for the event.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/connection_state_events.csv,event_timestamp_utc,Timestamp in UTC.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/connection_state_events.csv,new_state,New state.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/connection_state_events.csv,reason,Reason.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/connection_state_events.csv,data_origin,Provenance label for the row.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/network_scenario_catalog.csv,network_scenario_id,Network replay or fault-injection scenario identifier.,See table-level provenance in README.md and source_audit.csv.
+02_synthetic_project_data/network_scenario_catalog.csv,scenario_name,Scenario name.,See table-level provenance in README.md and source_audit.csv.
+02_synthetic_project_data/network_scenario_catalog.csv,description,Description.,See table-level provenance in README.md and source_audit.csv.
+02_synthetic_project_data/network_scenario_catalog.csv,source_dataset,Source dataset.,See table-level provenance in README.md and source_audit.csv.
+02_synthetic_project_data/network_scenario_catalog.csv,record_origin,"Provenance label distinguishing real, derived and synthetic records.",See table-level provenance in README.md and source_audit.csv.
+02_synthetic_project_data/network_scenario_catalog.csv,available_points,Available points.,See table-level provenance in README.md and source_audit.csv.
+02_synthetic_project_data/network_scenario_catalog.csv,synthetic_fault_overlay,Synthetic fault overlay.,See table-level provenance in README.md and source_audit.csv.
+02_synthetic_project_data/network_scenario_catalog.csv,notes,Notes.,See table-level provenance in README.md and source_audit.csv.
+02_synthetic_project_data/network_scenario_samples.csv,network_scenario_id,Network replay or fault-injection scenario identifier.,Mixed: real observations for replay and explicitly labelled synthetic fault injection.
+02_synthetic_project_data/network_scenario_samples.csv,point_index,Point index.,Mixed: real observations for replay and explicitly labelled synthetic fault injection.
+02_synthetic_project_data/network_scenario_samples.csv,elapsed_seconds,Elapsed seconds.,Mixed: real observations for replay and explicitly labelled synthetic fault injection.
+02_synthetic_project_data/network_scenario_samples.csv,source_record_id,Reference ID to an original observation; blank for synthetic points.,Mixed: real observations for replay and explicitly labelled synthetic fault injection.
+02_synthetic_project_data/network_scenario_samples.csv,source_trace_id,Original editing-trace name used as a pattern source.,Mixed: real observations for replay and explicitly labelled synthetic fault injection.
+02_synthetic_project_data/network_scenario_samples.csv,source_trace_time_seconds,Source trace time seconds.,Mixed: real observations for replay and explicitly labelled synthetic fault injection.
+02_synthetic_project_data/network_scenario_samples.csv,source_file,Source file.,Mixed: real observations for replay and explicitly labelled synthetic fault injection.
+02_synthetic_project_data/network_scenario_samples.csv,rtt_avg_ms,Average round-trip time in milliseconds.,Mixed: real observations for replay and explicitly labelled synthetic fault injection.
+02_synthetic_project_data/network_scenario_samples.csv,jitter_ms,Measured packet delay variation in milliseconds.,Mixed: real observations for replay and explicitly labelled synthetic fault injection.
+02_synthetic_project_data/network_scenario_samples.csv,packet_loss_pct,Percentage of packet probes lost.,Mixed: real observations for replay and explicitly labelled synthetic fault injection.
+02_synthetic_project_data/network_scenario_samples.csv,tcp_connect_median_ms,Median TCP handshake time in milliseconds.,Mixed: real observations for replay and explicitly labelled synthetic fault injection.
+02_synthetic_project_data/network_scenario_samples.csv,download_mbps,Measured download throughput in megabits per second.,Mixed: real observations for replay and explicitly labelled synthetic fault injection.
+02_synthetic_project_data/network_scenario_samples.csv,upload_mbps,Measured upload throughput in megabits per second.,Mixed: real observations for replay and explicitly labelled synthetic fault injection.
+02_synthetic_project_data/network_scenario_samples.csv,throughput_mbps,Throughput in megabits per second.,Mixed: real observations for replay and explicitly labelled synthetic fault injection.
+02_synthetic_project_data/network_scenario_samples.csv,app_connection_state,App connection state.,Mixed: real observations for replay and explicitly labelled synthetic fault injection.
+02_synthetic_project_data/network_scenario_samples.csv,simulated_disconnect,1 when the test harness intentionally forces the app offline.,Mixed: real observations for replay and explicitly labelled synthetic fault injection.
+02_synthetic_project_data/network_scenario_samples.csv,sample_origin,Sample origin.,Mixed: real observations for replay and explicitly labelled synthetic fault injection.
+02_synthetic_project_data/network_scenario_samples.csv,label_anomaly,Source label: any defined network anomaly label is active.,Mixed: real observations for replay and explicitly labelled synthetic fault injection.
+02_synthetic_project_data/offline_queue_events.csv,queue_event_id,Queue event id.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/offline_queue_events.csv,workspace_id,Workspace identifier.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/offline_queue_events.csv,user_id,User responsible for the event.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/offline_queue_events.csv,canvas_event_id,Canvas event id.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/offline_queue_events.csv,enqueued_at_utc,Enqueued at utc.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/offline_queue_events.csv,queue_order,Queue order.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/offline_queue_events.csv,queue_status,Queue status.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/offline_queue_events.csv,reconnect_batch_id,Reconnect batch id.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/offline_queue_events.csv,queue_wait_seconds,Queue wait seconds.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/offline_queue_events.csv,payload_bytes_estimate,Payload bytes estimate.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/offline_queue_events.csv,data_origin,Provenance label for the row.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/performance_benchmark_fixtures.csv,benchmark_id,Benchmark id.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/performance_benchmark_fixtures.csv,total_canvas_objects,Total canvas objects.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/performance_benchmark_fixtures.csv,visible_objects_after_viewport_culling,Visible objects after viewport culling.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/performance_benchmark_fixtures.csv,concurrent_users,Concurrent users.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/performance_benchmark_fixtures.csv,pending_remote_updates,Pending remote updates.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/performance_benchmark_fixtures.csv,estimated_draw_calls,Estimated draw calls.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/performance_benchmark_fixtures.csv,frame_time_ms,Illustrative synthetic frame-time estimate in milliseconds.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/performance_benchmark_fixtures.csv,fps_estimate,Illustrative synthetic FPS estimate; not device-measured.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/performance_benchmark_fixtures.csv,target_60fps_met,Target 60fps met.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/performance_benchmark_fixtures.csv,renderer_assumption,Renderer assumption.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/performance_benchmark_fixtures.csv,measurement_origin,Real measurement marker.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/performance_benchmark_fixtures.csv,evaluation_note,Evaluation note.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/persistence_events.csv,persistence_event_id,Persistence event id.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/persistence_events.csv,workspace_id,Workspace identifier.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/persistence_events.csv,user_id,User responsible for the event.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/persistence_events.csv,event_timestamp_utc,Timestamp in UTC.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/persistence_events.csv,trigger,Trigger.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/persistence_events.csv,storage_backend,Storage backend.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/persistence_events.csv,through_sequence_no,Through sequence no.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/persistence_events.csv,event_count_in_checkpoint,Event count in checkpoint.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/persistence_events.csv,estimated_payload_kb,Estimated payload kb.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/persistence_events.csv,result,Result.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/persistence_events.csv,data_origin,Provenance label for the row.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/presence_events.csv,presence_event_id,Presence event id.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/presence_events.csv,workspace_id,Workspace identifier.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/presence_events.csv,session_id,Collaboration session identifier.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/presence_events.csv,user_id,User responsible for the event.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/presence_events.csv,event_timestamp_utc,Timestamp in UTC.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/presence_events.csv,presence_action,Presence action.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/presence_events.csv,cursor_x,Cursor x.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/presence_events.csv,cursor_y,Cursor y.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/presence_events.csv,selected_object_id,Selected object id.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/presence_events.csv,data_origin,Provenance label for the row.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/replica_update_log.csv,replica_update_id,Replica update id.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/replica_update_log.csv,workspace_id,Workspace identifier.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/replica_update_log.csv,document_id,Document id.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/replica_update_log.csv,user_id,User responsible for the event.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/replica_update_log.csv,canvas_event_id,Canvas event id.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/replica_update_log.csv,client_sequence_no,Client sequence no.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/replica_update_log.csv,causal_parent_update_ids,Causal parent update ids.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/replica_update_log.csv,offline_generated,Offline generated.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/replica_update_log.csv,transport_status,Transport status.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/replica_update_log.csv,estimated_payload_bytes,Estimated payload bytes.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/replica_update_log.csv,expected_replica_converged,Expected replica converged.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/replica_update_log.csv,update_format,Update format.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/replica_update_log.csv,data_origin,Provenance label for the row.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/restore_scenarios.csv,restore_scenario_id,Restore scenario id.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/restore_scenarios.csv,workspace_id,Workspace identifier.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/restore_scenarios.csv,source_version_id,Source version id.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/restore_scenarios.csv,expected_action,Expected action.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/restore_scenarios.csv,expected_history_preserved,Expected history preserved.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/restore_scenarios.csv,expected_current_state_matches_snapshot,Expected current state matches snapshot.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/restore_scenarios.csv,test_origin,Test origin.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/sync_events.csv,sync_event_id,Sync event id.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/sync_events.csv,workspace_id,Workspace identifier.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/sync_events.csv,user_id,User responsible for the event.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/sync_events.csv,canvas_event_id,Canvas event id.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/sync_events.csv,event_origin_state,Event origin state.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/sync_events.csv,sync_status,Sync status.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/sync_events.csv,network_measurement_ref,Network measurement ref.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/sync_events.csv,network_rtt_input_ms,Network rtt input ms.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/sync_events.csv,jitter_input_ms,Jitter input ms.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/sync_events.csv,packet_loss_input_pct,Packet loss input pct.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/sync_events.csv,queue_wait_seconds,Queue wait seconds.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/sync_events.csv,sync_latency_estimate_ms,Sync latency estimate ms.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/sync_events.csv,sent_or_flushed_at_utc,Sent or flushed at utc.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/sync_events.csv,reconnect_batch_id,Reconnect batch id.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/sync_events.csv,latency_origin,Latency origin.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/sync_events.csv,data_origin,Provenance label for the row.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/undo_redo_events.csv,undo_event_id,Undo event id.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/undo_redo_events.csv,workspace_id,Workspace identifier.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/undo_redo_events.csv,user_id,User responsible for the event.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/undo_redo_events.csv,action,Action.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/undo_redo_events.csv,target_canvas_event_id,Target canvas event id.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/undo_redo_events.csv,event_timestamp_utc,Timestamp in UTC.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/undo_redo_events.csv,ownership_check,Ownership check.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/undo_redo_events.csv,expected_outcome,Expected outcome.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/undo_redo_events.csv,data_origin,Provenance label for the row.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/users.csv,user_id,User responsible for the event.,See table-level provenance in README.md and source_audit.csv.
+02_synthetic_project_data/users.csv,display_name,Display name.,See table-level provenance in README.md and source_audit.csv.
+02_synthetic_project_data/users.csv,role,Role.,See table-level provenance in README.md and source_audit.csv.
+02_synthetic_project_data/users.csv,color_hex,Color hex.,See table-level provenance in README.md and source_audit.csv.
+02_synthetic_project_data/users.csv,user_group,User group.,See table-level provenance in README.md and source_audit.csv.
+02_synthetic_project_data/workspace_invites.csv,invite_id,Invite id.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/workspace_invites.csv,workspace_id,Workspace identifier.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/workspace_invites.csv,invited_by_user_id,Invited by user id.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/workspace_invites.csv,invitee_alias,Invitee alias.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/workspace_invites.csv,invite_token,Invite token.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/workspace_invites.csv,created_at_utc,Created at utc.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/workspace_invites.csv,invite_status,Invite status.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/workspace_invites.csv,accepted_at_utc,Accepted at utc.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/workspace_invites.csv,data_origin,Provenance label for the row.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/workspace_members.csv,workspace_id,Workspace identifier.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/workspace_members.csv,user_id,User responsible for the event.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/workspace_members.csv,member_role,Member role.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/workspace_members.csv,joined_at_utc,Joined at utc.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/workspace_members.csv,member_status,Member status.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/workspaces.csv,workspace_id,Workspace identifier.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/workspaces.csv,workspace_name,Workspace name.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/workspaces.csv,purpose,Purpose.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/workspaces.csv,workspace_type,Workspace type.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/workspaces.csv,created_at_utc,Created at utc.,Synthetic application fixture; see README for precise derivation and limitations.
+02_synthetic_project_data/workspaces.csv,data_origin,Provenance label for the row.,Synthetic application fixture; see README for precise derivation and limitations.

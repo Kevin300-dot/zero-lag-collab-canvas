@@ -1,0 +1,4 @@
+﻿trace_family,sample_count,trace_count,min_mbps,p10_mbps,median_mbps,p90_mbps,max_mbps,summary_origin
+cooked_3gp,16475,80,0.1491,0.6443,1.4371,3.0355,8.0343,computed_from_real_trace_samples
+traces_3gp,5574,144,0.1985,0.7196,1.6771,3.4673,7.2731,computed_from_real_trace_samples
+traces_oboe,20972,428,0.1115,0.8497,2.7543,4.8142,13.1609,computed_from_real_trace_samples

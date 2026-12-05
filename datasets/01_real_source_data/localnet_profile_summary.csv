@@ -1,0 +1,6 @@
+﻿profile,row_count,median_rtt_avg_ms,p95_rtt_avg_ms,median_jitter_ms,mean_packet_loss_pct,profile_origin
+baseline,41581,10.9,13.6,0.889,0.0,source_reference_labels_and_measured_values
+high_latency,3067,24.9,32.1,5.222,1.823,source_reference_labels_and_measured_values
+packet_loss,7692,11.889,22.939,2.25,12.287,source_reference_labels_and_measured_values
+high_jitter,5074,16.4,28.415,7.889,3.76,source_reference_labels_and_measured_values
+target_unreachable,18,,,,100.0,source_reference_labels_and_measured_values

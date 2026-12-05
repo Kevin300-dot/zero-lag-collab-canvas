@@ -1,0 +1,8 @@
+﻿user_id,display_name,role,color_hex,user_group
+USR_TRACE_A,Aarav,editor,#2563EB,trace_workspace
+USR_TRACE_B,Mira,editor,#16A34A,trace_workspace
+USR_TRACE_C,Dev,editor,#D97706,trace_workspace
+USR_CONFLICT_A,Nila,editor,#7C3AED,conflict_lab
+USR_CONFLICT_B,Kavin,editor,#DB2777,conflict_lab
+USR_NET_A,Leah,editor,#0891B2,network_lab
+USR_NET_B,Noah,editor,#EA580C,network_lab

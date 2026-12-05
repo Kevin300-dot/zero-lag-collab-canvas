@@ -1,0 +1,16 @@
+﻿connection_event_id,workspace_id,session_id,user_id,event_timestamp_utc,new_state,reason,data_origin
+CONN-0001,WS_TRACE_001,SESSION_TRACE_001,USR_TRACE_A,2026-12-01T09:00:00.000Z,ONLINE,workspace_join,synthetic_test_schedule
+CONN-0002,WS_TRACE_001,SESSION_TRACE_001,USR_TRACE_B,2026-12-01T09:00:00.000Z,ONLINE,workspace_join,synthetic_test_schedule
+CONN-0003,WS_TRACE_001,SESSION_TRACE_001,USR_TRACE_B,2026-12-01T09:40:50.000Z,OFFLINE,simulated_network_drop,synthetic_fault_injection
+CONN-0004,WS_TRACE_001,SESSION_TRACE_001,USR_TRACE_B,2026-12-01T09:43:20.000Z,RECONNECTING,network_restored,synthetic_fault_injection
+CONN-0005,WS_TRACE_001,SESSION_TRACE_001,USR_TRACE_B,2026-12-01T09:43:22.000Z,ONLINE,sync_completed,synthetic_test_schedule
+CONN-0006,WS_TRACE_001,SESSION_TRACE_001,USR_TRACE_B,2026-12-01T09:46:40.000Z,OFFLINE,simulated_network_drop,synthetic_fault_injection
+CONN-0007,WS_TRACE_001,SESSION_TRACE_001,USR_TRACE_B,2026-12-01T09:49:10.000Z,RECONNECTING,network_restored,synthetic_fault_injection
+CONN-0008,WS_TRACE_001,SESSION_TRACE_001,USR_TRACE_B,2026-12-01T09:49:12.000Z,ONLINE,sync_completed,synthetic_test_schedule
+CONN-0009,WS_TRACE_001,SESSION_TRACE_001,USR_TRACE_C,2026-12-01T09:00:00.000Z,ONLINE,workspace_join,synthetic_test_schedule
+CONN-0010,WS_TRACE_001,SESSION_TRACE_001,USR_TRACE_C,2026-12-01T09:15:00.000Z,OFFLINE,simulated_network_drop,synthetic_fault_injection
+CONN-0011,WS_TRACE_001,SESSION_TRACE_001,USR_TRACE_C,2026-12-01T09:19:40.000Z,RECONNECTING,network_restored,synthetic_fault_injection
+CONN-0012,WS_TRACE_001,SESSION_TRACE_001,USR_TRACE_C,2026-12-01T09:19:42.000Z,ONLINE,sync_completed,synthetic_test_schedule
+CONN-0013,WS_TRACE_001,SESSION_TRACE_001,USR_TRACE_C,2026-12-01T09:30:00.000Z,OFFLINE,simulated_network_drop,synthetic_fault_injection
+CONN-0014,WS_TRACE_001,SESSION_TRACE_001,USR_TRACE_C,2026-12-01T09:32:30.000Z,RECONNECTING,network_restored,synthetic_fault_injection
+CONN-0015,WS_TRACE_001,SESSION_TRACE_001,USR_TRACE_C,2026-12-01T09:32:32.000Z,ONLINE,sync_completed,synthetic_test_schedule

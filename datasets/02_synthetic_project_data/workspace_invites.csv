@@ -1,0 +1,7 @@
+﻿invite_id,workspace_id,invited_by_user_id,invitee_alias,invite_token,created_at_utc,invite_status,accepted_at_utc,data_origin
+INV-001,WS_TRACE_001,USR_TRACE_A,invitee_001,INV-TOKEN-001,2026-12-01T10:05:00Z,accepted,2026-12-01T10:06:00Z,synthetic_workspace_sharing_fixture
+INV-002,WS_TRACE_001,USR_TRACE_A,invitee_002,INV-TOKEN-002,2026-12-01T10:10:00Z,accepted,2026-12-01T10:06:00Z,synthetic_workspace_sharing_fixture
+INV-003,WS_TRACE_001,USR_TRACE_B,invitee_003,INV-TOKEN-003,2026-12-01T10:15:00Z,pending,,synthetic_workspace_sharing_fixture
+INV-004,WS_CONFLICT_001,USR_CONFLICT_A,invitee_004,INV-TOKEN-004,2026-12-02T10:20:00Z,accepted,2026-12-02T10:21:00Z,synthetic_workspace_sharing_fixture
+INV-005,WS_NETWORK_001,USR_NET_A,invitee_005,INV-TOKEN-005,2026-12-02T10:25:00Z,expired,,synthetic_workspace_sharing_fixture
+INV-006,WS_NETWORK_001,USR_NET_B,invitee_006,INV-TOKEN-006,2026-12-02T10:30:00Z,pending,,synthetic_workspace_sharing_fixture

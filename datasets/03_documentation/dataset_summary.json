@@ -1,0 +1,102 @@
+{
+  "dataset_name": "PS-WEB-03 Zero-Lag Multiplayer Creative Studio Dataset Pack",
+  "version": "1.0",
+  "generated_on": "2026-12-04",
+  "random_seed": 20261204,
+  "real_source_counts": {
+    "editing_trace_transactions": 49214,
+    "clownschool_transactions": 23136,
+    "clownschool_agents": 3,
+    "localnet_samples": 54617,
+    "bandwidth_samples": 43021,
+    "bandwidth_trace_files": 652
+  },
+  "synthetic_table_counts": {
+    "canvas_events": 23136,
+    "canvas_objects_final_state": 2282,
+    "workspace_members": 7,
+    "presence_events": 315,
+    "offline_queue_events": 2882,
+    "sync_events": 23136,
+    "replica_update_log": 23136,
+    "undo_redo_events": 212,
+    "persistence_events": 100,
+    "conflict_scenarios": 100,
+    "conflict_scenario_events": 200,
+    "network_scenario_catalog": 9,
+    "network_scenario_samples": 798,
+    "performance_benchmark_fixtures": 200,
+    "board_versions": 47,
+    "board_history_events": 23136,
+    "restore_scenarios": 23
+  },
+  "editing_trace_profile": {
+    "clownschool_num_agents_from_json": 3,
+    "transactions": 23136,
+    "agent_transaction_counts": {
+      "0": 12676,
+      "2": 8790,
+      "1": 1670
+    },
+    "parent_count_distribution": {
+      "0": 1,
+      "1": 19507,
+      "2": 3628
+    },
+    "timestamp_first": "2023-11-22T03:57:32+00:00",
+    "timestamp_last": "2023-11-22T04:50:04+00:00",
+    "recorded_span_seconds": 3152.0,
+    "source_readme_metadata_mismatch_disclosed": true
+  },
+  "localnet_profile": {
+    "rows": 54617,
+    "source_period_start": "2026-09-20T16:34:22Z",
+    "source_period_end": "2026-10-09T19:49:43Z",
+    "label_outage_rows": 18,
+    "label_packet_loss_rows": 7692,
+    "label_high_latency_rows": 3067,
+    "label_high_jitter_rows": 5074,
+    "label_anomaly_rows": 13036
+  },
+  "bandwidth_profile": [
+    {
+      "trace_family": "cooked_3gp",
+      "sample_count": 16475,
+      "trace_count": 80,
+      "min_mbps": 0.1491,
+      "p10_mbps": 0.6443,
+      "median_mbps": 1.4371,
+      "p90_mbps": 3.0355,
+      "max_mbps": 8.0343,
+      "summary_origin": "computed_from_real_trace_samples"
+    },
+    {
+      "trace_family": "traces_3gp",
+      "sample_count": 5574,
+      "trace_count": 144,
+      "min_mbps": 0.1985,
+      "p10_mbps": 0.7196,
+      "median_mbps": 1.6771,
+      "p90_mbps": 3.4673,
+      "max_mbps": 7.2731,
+      "summary_origin": "computed_from_real_trace_samples"
+    },
+    {
+      "trace_family": "traces_oboe",
+      "sample_count": 20972,
+      "trace_count": 428,
+      "min_mbps": 0.1115,
+      "p10_mbps": 0.8497,
+      "median_mbps": 2.7543,
+      "p90_mbps": 4.8142,
+      "max_mbps": 13.1609,
+      "summary_origin": "computed_from_real_trace_samples"
+    }
+  ],
+  "data_origin_policy": "Real source observations, derived metadata, and synthetic application fixtures are labelled separately. Synthetic visual board operations are not source observations.",
+  "validation": {
+    "checks_run": 20,
+    "checks_passed": 20,
+    "checks_failed": 0
+  }
+}

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SyncSpace Studio</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { height: 100%; margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: #1b1b1f; background: #fdfbf5; }
+      body { display: flex; flex-direction: column; }
+      [hidden] { display: none !important; }
+
+      .topbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 18px; border-bottom: 3px solid #1b1b1f; background: #fdfbf5; }
+      .logo { font-weight: 800; font-size: 1.2rem; color: #1b1b1f; text-decoration: none; letter-spacing: -0.5px; }
+      .logo span { display: inline-block; width: 14px; height: 14px; margin-right: 8px; border-radius: 4px; background: #7c5cff; transform: rotate(12deg); }
+      .spacer { flex: 1; }
+      .pill { padding: 5px 12px; border: 2px solid #1b1b1f; border-radius: 999px; background: #fff; font-size: 0.82rem; font-weight: 700; }
+      .pill button { margin-left: 8px; }
+      .badge.online { background: #dcfce7; color: #15803d; }
+      .badge.offline { background: #ffe1e1; color: #c0262d; }
+      .badge.syncing, .badge.reconnecting { background: #fff3b0; color: #8a6d00; }
+      .btn { padding: 5px 12px; border: 2px solid #1b1b1f; border-radius: 10px; background: #1b1b1f; color: #fff; font: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer; box-shadow: 3px 3px 0 #7c5cff; }
+      .btn.light { background: #fff; color: #1b1b1f; box-shadow: 2px 2px 0 #1b1b1f; }
+      .btn.red { background: #ff4d6d; box-shadow: 3px 3px 0 #1b1b1f; }
+      .btn:hover { transform: translate(-1px, -1px); }
+
+      #people { display: flex; align-items: center; }
+      .avatar { width: 30px; height: 30px; margin-left: -6px; display: grid; place-items: center; border: 2px solid #1b1b1f; border-radius: 50%; font-size: 0.75rem; font-weight: 800; }
+
+      #holder { position: relative; flex: 1; min-height: 0; overflow: hidden; background-color: #fdfbf5; background-image: radial-gradient(#d9d4c5 1.2px, transparent 1.2px); background-size: 22px 22px; }
+      #holder canvas { position: absolute; left: 0; top: 0; display: block; }
+
+      .float { position: absolute; z-index: 4; display: flex; gap: 6px; padding: 8px; border: 3px solid #1b1b1f; border-radius: 14px; background: #fff; box-shadow: 4px 4px 0 #1b1b1f; }
+      #tools { left: 14px; top: 14px; flex-direction: column; max-height: calc(100% - 90px); overflow-y: auto; }
+      #reactions { left: 14px; bottom: 14px; }
+      .react { padding: 2px 6px; border: 2px solid #1b1b1f; border-radius: 10px; background: #fff; font-size: 1.2rem; cursor: pointer; }
+      .react:hover { background: #ffd84d; transform: translateY(-2px); }
+      .bgdot { width: 20px; height: 20px; padding: 0; border: 2px solid #1b1b1f; border-radius: 6px; cursor: pointer; }
+      .bgdot.active { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #7c5cff; }
+      .floaty { position: absolute; z-index: 7; bottom: 90px; font-size: 2.2rem; text-align: center; pointer-events: none; animation: floatUp 2.2s ease-out forwards; }
+      .floaty small { display: block; font-size: 0.7rem; font-weight: 800; }
+      @keyframes floatUp { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-260px); opacity: 0; } }
+      .avatar.clickable { cursor: pointer; }
+      .avatar.follow { box-shadow: 0 0 0 3px #fff, 0 0 0 5px #7c5cff; }
+      .eg { margin: 0 0 8px; font-weight: 800; color: #7c5cff; }
+      #props { left: 50%; top: 14px; transform: translateX(-50%); align-items: center; }
+      #bottom { left: 50%; bottom: 14px; transform: translateX(-50%); align-items: center; }
+
+      .tool { display: flex; align-items: center; gap: 8px; width: 112px; padding: 6px 10px; border: 2px solid transparent; border-radius: 9px; background: none; font: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer; text-align: left; }
+      .tool i { width: 18px; font-style: normal; text-align: center; font-size: 1rem; }
+      .tool:hover { background: #f3efe2; }
+      .tool.active { background: #ffd84d; border-color: #1b1b1f; }
+      .sep { width: 2px; align-self: stretch; background: #1b1b1f; opacity: 0.2; margin: 0 4px; }
+      .tool-sep { height: 2px; background: #1b1b1f; opacity: 0.2; margin: 2px 0; }
+
+      .swatch { width: 24px; height: 24px; padding: 0; border: 2px solid #1b1b1f; border-radius: 50%; cursor: pointer; }
+      .swatch.active { box-shadow: 0 0 0 3px #fff, 0 0 0 5px #1b1b1f; }
+      .width { width: 30px; height: 28px; display: grid; place-items: center; border: 2px solid #1b1b1f; border-radius: 8px; background: #fff; cursor: pointer; }
+      .width b { display: block; width: 18px; background: #1b1b1f; border-radius: 4px; }
+      .width.active { background: #ffd84d; }
+      .label { font-size: 0.78rem; font-weight: 700; opacity: 0.7; }
+
+      .ibtn { padding: 4px 10px; border: 2px solid #1b1b1f; border-radius: 9px; background: #fff; font: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
+      .ibtn:hover { background: #f3efe2; }
+      .ibtn.danger { background: #ffe1e1; }
+      .ibtn:disabled { opacity: 0.35; cursor: not-allowed; }
+      #zoom { min-width: 48px; text-align: center; font-weight: 800; font-size: 0.85rem; }
+
+      .note-editor { position: absolute; z-index: 6; padding: 12px 14px; border: 3px solid #1b1b1f; border-radius: 8px; background: #fffbe0; color: #1b1b1f; font-family: "Segoe UI", Arial, sans-serif; font-weight: bold; resize: none; outline: none; box-shadow: 6px 6px 0 #7c5cff; }
+
+      #hint { position: absolute; z-index: 4; left: 50%; top: 76px; transform: translateX(-50%); padding: 6px 14px; border: 2px solid #1b1b1f; border-radius: 999px; background: #ffd84d; font-size: 0.85rem; font-weight: 700; pointer-events: none; }
+
+      #toasts { position: fixed; z-index: 20; right: 16px; bottom: 90px; display: flex; flex-direction: column; gap: 8px; width: 330px; max-width: calc(100% - 32px); }
+      .toast { padding: 10px 14px; border: 3px solid #1b1b1f; border-left-width: 10px; border-radius: 12px; background: #fff; box-shadow: 4px 4px 0 #1b1b1f; font-size: 0.85rem; line-height: 1.35; animation: pop 0.25s ease; }
+      @keyframes pop { from { transform: translateY(12px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+
+      /* Join screen */
+      #join { position: fixed; z-index: 50; inset: 0; display: grid; place-items: center; background: rgba(27, 27, 31, 0.55); }
+      .join-card { width: 360px; max-width: calc(100% - 32px); padding: 26px; border: 3px solid #1b1b1f; border-radius: 18px; background: #fdfbf5; box-shadow: 8px 8px 0 #7c5cff; text-align: center; }
+      .join-card h2 { margin: 0 0 6px; font-size: 1.6rem; }
+      .join-card p { margin: 0 0 16px; opacity: 0.7; }
+      #nick { width: 100%; padding: 10px 14px; border: 3px solid #1b1b1f; border-radius: 12px; font: inherit; font-size: 1.1rem; font-weight: 700; text-align: center; outline: none; }
+      #nick.bad { border-color: #ff4d6d; background: #ffe1e1; }
+      #join-colors { display: flex; justify-content: center; gap: 10px; margin: 16px 0; }
+      #join-go { width: 100%; padding: 10px; font-size: 1.05rem; }
+
+      /* Performance health panel (connected to the backend optimiser and recovery APIs). */
+      #health-pill { border-color: #0f766e; color: #0f766e; cursor: pointer; background: #ecfdf5; }
+      #health-pill.l1 { border-color: #b45309; color: #92400e; background: #fffbeb; }
+      #health-pill.l2 { border-color: #be123c; color: #9f1239; background: #fff1f2; }
+      .health-panel { position: fixed; z-index: 30; top: 76px; right: 16px; width: min(380px, calc(100vw - 32px)); max-height: calc(100vh - 100px); overflow: auto; padding: 16px; border: 3px solid #1b1b1f; border-radius: 16px; background: #fff; box-shadow: 6px 6px 0 #7c5cff; }
+      .health-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+      .health-head strong { font-size: 1rem; }
+      .health-head label { display: flex; align-items: center; gap: 5px; margin-left: auto; font-size: .8rem; font-weight: 700; }
+      #health-close { border: 2px solid #1b1b1f; border-radius: 8px; background: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+      #health-rows { display: grid; grid-template-columns: 1fr; gap: 6px; }
+      .hrow { display: flex; align-items: start; justify-content: space-between; gap: 12px; padding: 7px 9px; border-radius: 8px; background: #f6f4ed; font-size: .8rem; }
+      .hrow span { color: #666; }
+      .hrow b { text-align: right; }
+      #health-log { display: grid; gap: 6px; margin-top: 12px; }
+      .hlog { padding: 7px 9px; border-left: 3px solid #7c5cff; border-radius: 5px; background: #f6f4ed; font-size: .75rem; line-height: 1.35; }
+      body.reduce-effects .float { box-shadow: 2px 2px 0 #1b1b1f; }
+      @media (max-width: 760px) {
+        .topbar { gap: 6px; padding: 7px 9px; }
+        .topbar .spacer { display: none; }
+        #people { order: 5; }
+        #health-pill { order: 6; }
+        #holder { min-height: 300px; }
+        #tools { max-width: 118px; }
+        #props { max-width: calc(100% - 145px); flex-wrap: wrap; }
+        #bottom { max-width: calc(100% - 150px); flex-wrap: wrap; justify-content: center; }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="join">
+      <div class="join-card">
+        <h2>Join the board</h2>
+        <p>Type any nickname you like and pick a colour</p>
+        <input id="nick" maxlength="20" placeholder="Eg: Panda" value="" autocomplete="off" />
+        <div id="join-colors"></div>
+        <button class="btn" id="join-go">Join</button>
+      </div>
+    </div>
+
+    <header class="topbar">
+      <a class="logo" href="/"><span></span>SyncSpace</a>
+      <div class="pill">Room <b id="room-id"></b><button class="btn light" id="copy">Copy link</button></div>
+      <div class="spacer"></div>
+      <div id="people"></div>
+      <button class="btn light" id="rename">Change name</button>
+      <div class="pill" id="stats">Items: 0</div>
+      <div class="pill" id="latency">Latency: -</div>
+      <button class="pill health" id="health-pill" type="button">Health: Waiting...</button>
+      <div class="pill badge offline" id="status">Connecting...</div>
+      <button class="btn" id="toggle-net">Go offline</button>
+      <button class="btn red" id="reset-all">Reset board</button>
+    </header>
+
+    <main id="holder">
+      <nav class="float" id="tools">
+        <button class="tool active" data-tool="select"><i>&#8598;</i>Select</button>
+        <div class="tool-sep"></div>
+        <button class="tool" data-tool="note"><i>&#9636;</i>Sticky note</button>
+        <button class="tool" data-tool="text"><i>T</i>Text</button>
+        <button class="tool" data-tool="rect"><i>&#9645;</i>Box</button>
+        <button class="tool" data-tool="ellipse"><i>&#9711;</i>Circle</button>
+        <button class="tool" data-tool="diamond"><i>&#9671;</i>Diamond</button>
+        <button class="tool" data-tool="triangle"><i>&#9651;</i>Triangle</button>
+        <button class="tool" data-tool="star"><i>&#9734;</i>Star</button>
+        <button class="tool" data-tool="connect"><i>&#8599;</i>Connector</button>
+        <div class="tool-sep"></div>
+        <button class="tool" data-tool="pen"><i>&#9998;</i>Pen</button>
+        <button class="tool" data-tool="eraser"><i>&#9003;</i>Eraser</button>
+      </nav>
+
+      <div class="float" id="props">
+        <span class="label" id="props-label">Colour</span>
+        <span id="swatches" style="display:flex;gap:8px"></span>
+        <span class="sep"></span>
+        <span id="widths" style="display:flex;gap:6px">
+          <button class="width" data-w="2"><b style="height:2px"></b></button>
+          <button class="width active" data-w="4"><b style="height:4px"></b></button>
+          <button class="width" data-w="8"><b style="height:8px"></b></button>
+        </span>
+        <span class="sep"></span>
+        <button class="ibtn" id="fs-down" title="Smaller text">A-</button>
+        <button class="ibtn" id="fs-up" title="Bigger text">A+</button>
+      </div>
+
+      <div id="hint" hidden></div>
+
+      <div class="float" id="bottom">
+        <button class="ibtn" id="undo">Undo</button>
+        <button class="ibtn" id="redo">Redo</button>
+        <button class="ibtn" id="dup" title="Ctrl + D">Duplicate</button>
+        <button class="ibtn danger" id="delete">Delete</button>
+        <span class="sep"></span>
+        <button class="ibtn" id="zoom-out">-</button>
+        <span id="zoom">100%</span>
+        <button class="ibtn" id="zoom-in">+</button>
+        <button class="ibtn" id="fit">Reset view</button>
+        <span class="sep"></span>
+        <span id="bgs" style="display:flex;gap:5px"></span>
+        <span class="sep"></span>
+        <button class="ibtn" id="export">Save PNG</button>
+      </div>
+
+      <div class="float" id="reactions">
+        <button class="react" data-e="👍">👍</button>
+        <button class="react" data-e="❤️">❤️</button>
+        <button class="react" data-e="😂">😂</button>
+        <button class="react" data-e="🎉">🎉</button>
+        <button class="react" data-e="🔥">🔥</button>
+      </div>
+    </main>
+
+    <aside id="health-panel" class="health-panel" hidden aria-label="Performance health panel">
+      <div class="health-head">
+        <strong>Performance & Sync Health</strong>
+        <label><input id="health-opt" type="checkbox" checked /> Client optimiser</label>
+        <button id="health-close" type="button" aria-label="Close health panel">×</button>
+      </div>
+      <div id="health-rows"></div>
+      <div id="health-log" aria-live="polite"></div>
+    </aside>
+
+    <div id="toasts"></div>
+
+    <script type="module" src="/src/studio.js"></script>
+  </body>
+</html>
